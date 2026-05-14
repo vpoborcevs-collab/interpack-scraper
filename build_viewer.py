@@ -150,7 +150,9 @@ html = f"""<!DOCTYPE html>
     <thead>
       <tr>
         <th data-col="name" class="sorted">Company <span class="sort-arrow">↑</span></th>
+        <th data-col="description">Description <span class="sort-arrow">↕</span></th>
         <th data-col="country">Country <span class="sort-arrow">↕</span></th>
+        <th data-col="city">City <span class="sort-arrow">↕</span></th>
         <th data-col="hall_stand">Hall / Stand <span class="sort-arrow">↕</span></th>
         <th data-col="email">Email <span class="sort-arrow">↕</span></th>
         <th data-col="website">Website <span class="sort-arrow">↕</span></th>
@@ -237,16 +239,15 @@ function renderPage() {{
     document.getElementById("empty").style.display = "none";
     tbody.innerHTML = slice.map((r, i) => `
       <tr>
-        <td>
-          <div class="company-name">${{r.name}}</div>
-          ${{r.description ? `<div style="color:#64748b;font-size:11px;margin-top:3px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${{r.description.replace(/"/g,'&quot;')}}">${{r.description.slice(0,90)}}…</div>` : ""}}
-        </td>
-        <td class="country-cell">${{r.country}}<br><span style="color:#64748b">${{r.city}}</span></td>
+        <td style="max-width:90px"><div class="company-name" style="font-size:11px">${{r.name}}</div></td>
+        <td style="max-width:2000px;min-width:700px;color:#94a3b8;font-size:11px">${{r.description ? r.description.slice(0,800) + (r.description.length>800?'…':'') : '<span style="color:#475569">—</span>'}}</td>
+        <td>${{r.country || '—'}}</td>
+        <td style="color:#94a3b8">${{r.city || '—'}}</td>
         <td><span class="hall">${{r.hall_stand || "—"}}</span></td>
         <td>${{r.email ? `<a class="email-link" href="mailto:${{r.email}}">${{r.email}}</a>` : '<span style="color:#475569">—</span>'}}</td>
         <td>${{r.website ? `<a href="${{r.website}}" target="_blank" rel="noopener">${{r.website.replace(/^https?:\\/\\//,'')}}</a>` : '<span style="color:#475569">—</span>'}}</td>
-        <td style="max-width:220px">${{r.categories_top.split("; ").filter(Boolean).map(c => `<span class="badge cat">${{c}}</span>`).join("")}}</td>
-        <td style="max-width:200px">${{r.products.split("; ").filter(Boolean).slice(0,4).map(p => `<span class="badge prod">${{p}}</span>`).join("")}}</td>
+        <td style="max-width:120px;min-width:80px">${{r.categories_top.split("; ").filter(Boolean).map(c => `<span class="badge cat">${{c}}</span>`).join("")}}</td>
+        <td style="max-width:120px;min-width:80px">${{r.products.split("; ").filter(Boolean).slice(0,4).map(p => `<span class="badge prod">${{p}}</span>`).join("")}}</td>
       </tr>`).join("");
   }}
 
